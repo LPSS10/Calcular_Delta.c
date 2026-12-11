@@ -1,22 +1,38 @@
-
 #include <stdio.h>
-#include <math.h>
-#include <string.h>
 
 /*
-Problema 1: Calcular o delta = b² - 4*a*c de uma
-equação do segundo grau.
-*/
+ * Calculadora de Delta (Discriminante) para equacoes do 2o grau.
+ * Formula: delta = b^2 - 4 * a * c
+ */
 
-int main(){
-            double a, b, c, delta; // Declaracao de variaveis
-            printf("***********************************************************************************\n");
-            printf("Programa que calcula equacoes do 2 grau descobrindo o delta!\n");
-            printf("***********************************************************************************\n");
-            printf("Por favor, digite os coeficiente para a equacao do 2 grau (a, b, c): ");
-            scanf("%lf %lf %lf", &a, &b, &c);
-            delta = pow(b, 2) - 4 * a * c; //A fórmula de Bhaskara 
-            printf("***********************************************************************************\n");
-            printf("O valor de delta e: %.2lf\n", delta);
-            return 0;
-            }
+int main(void) {
+    double a, b, c;
+
+    printf("==================================================\n");
+    printf("Calculadora de Delta (Equacao do 2o Grau)\n");
+    printf("Formula: delta = b^2 - 4 * a * c\n");
+    printf("==================================================\n");
+
+    printf("Digite os coeficientes a, b e c (separados por espaco): ");
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3) {
+        fprintf(stderr, "Erro: entrada invalida. Informe tres valores numericos.\n");
+        return 1;
+    }
+
+    if (a == 0.0) {
+        printf("Aviso: 'a' e igual a 0, portanto nao caracteriza uma equacao do 2o grau.\n");
+    }
+
+    double delta = (b * b) - (4.0 * a * c);
+    printf("\nValor de delta: %.2lf\n", delta);
+
+    if (delta > 0.0) {
+        printf("Interpretacao: a equacao possui duas raizes reais distintas.\n");
+    } else if (delta == 0.0) {
+        printf("Interpretacao: a equacao possui uma raiz real dupla.\n");
+    } else {
+        printf("Interpretacao: a equacao nao possui raizes reais.\n");
+    }
+
+    return 0;
+}

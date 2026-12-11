@@ -1,0 +1,6 @@
+# Executaveis e arquivos compilados
+*.exe
+*.out
+*.o
+*.obj
+calcula_delta
